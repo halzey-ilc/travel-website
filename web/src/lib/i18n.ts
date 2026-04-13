@@ -6,53 +6,56 @@ export function isSupportedLocale(value: string): value is AppLocale {
   return locales.includes(value as AppLocale);
 }
 
-export const uiDictionary: Record<
-  AppLocale,
-  {
-    navigation: {
-      home: string;
-      tours: string;
-      contact: string;
-    };
-    buttons: {
-      request: string;
-      details: string;
-      allTours: string;
-      send: string;
-      sending: string;
-      viewTours: string;
-      customTrip: string;
-    };
-    labels: {
-      from: string;
-      days: string;
-      categories: string;
-      season: string;
-      location: string;
-      reviews: string;
-      about: string;
-      premiumRoutes: string;
-      quickContact: string;
-      travelFormats: string;
-      featuredTours: string;
-      travelerVoices: string;
-    };
-    form: {
-      title: string;
-      fullName: string;
-      phone: string;
-      email: string;
-      date: string;
-      people: string;
-      message: string;
-      success: string;
-      error: string;
-    };
-    footer: {
-      rights: string;
-    };
-  }
-> = {
+type Dictionary = {
+  navigation: {
+    home: string;
+    tours: string;
+    contact: string;
+  };
+  buttons: {
+    request: string;
+    details: string;
+    allTours: string;
+    send: string;
+    sending: string;
+    viewTours: string;
+    customTrip: string;
+  };
+  labels: {
+    from: string;
+    days: string;
+    categories: string;
+    season: string;
+    location: string;
+    groupSize: string;
+    itinerary: string;
+    included: string;
+    excluded: string;
+    reviews: string;
+    about: string;
+    premiumRoutes: string;
+    quickContact: string;
+    travelFormats: string;
+    featuredTours: string;
+    travelerVoices: string;
+  };
+  form: {
+    title: string;
+    fullName: string;
+    phone: string;
+    email: string;
+    date: string;
+    people: string;
+    message: string;
+    success: string;
+    error: string;
+  };
+  footer: {
+    rights: string;
+  };
+};
+
+export const uiDictionary: Record<AppLocale, Dictionary> = {
   en: {
     navigation: {
       home: 'Home',
@@ -74,6 +77,10 @@ export const uiDictionary: Record<
       categories: 'Categories',
       season: 'Season',
       location: 'Location',
+      groupSize: 'Group size',
+      itinerary: 'Itinerary',
+      included: 'Included',
+      excluded: 'Not included',
       reviews: 'Reviews',
       about: 'About',
       premiumRoutes: 'Premium routes across Kyrgyzstan',
@@ -97,6 +104,7 @@ export const uiDictionary: Record<
       rights: 'All rights reserved.'
     }
   },
+
   ru: {
     navigation: {
       home: 'Главная',
@@ -118,6 +126,10 @@ export const uiDictionary: Record<
       categories: 'Категории',
       season: 'Сезон',
       location: 'Локация',
+      groupSize: 'Размер группы',
+      itinerary: 'Программа тура',
+      included: 'Включено',
+      excluded: 'Не включено',
       reviews: 'Отзывы',
       about: 'О нас',
       premiumRoutes: 'Премиальные маршруты по Кыргызстану',

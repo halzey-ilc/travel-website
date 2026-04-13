@@ -1,85 +1,158 @@
-import Link from 'next/link';
-import { SectionTitle } from '@/components/section-title';
-import { type AppLocale, uiDictionary } from '@/lib/i18n';
-import { formatPrice } from '@/lib/utils';
-import type { Tour } from '@/types/cms';
+import Link from "next/link";
+import { type AppLocale } from "@/lib/i18n";
 
 type HomeToursProps = {
-  title: string;
-  description: string;
-  tours: Tour[];
   locale: AppLocale;
+  tours?: any[];
 };
 
-export function HomeTours({ title, description, tours, locale }: HomeToursProps) {
-  const t = uiDictionary[locale];
+function getTitle(tour: any, index: number, locale: AppLocale): string {
+  return (
+    tour?.title ||
+    tour?.name ||
+    tour?.attributes?.title ||
+    tour?.attributes?.name ||
+    (locale === "ru" ? `Тур ${index + 1}` : `Tour ${index + 1}`)
+  );
+}
+
+function getSlug(tour: any): string {
+  return tour?.slug || tour?.attributes?.slug || "";
+}
+
+function getImage(tour: any, index: number): string {
+  const image =
+    tour?.coverImage ||
+    tour?.heroImage ||
+    tour?.image ||
+    tour?.attributes?.coverImage ||
+    tour?.attributes?.heroImage ||
+    tour?.attributes?.image;
+
+  const fallback = [
+    "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1400&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=1400&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1482192505345-5655af888cc4?q=80&w=1400&auto=format&fit=crop",
+  ];
 
   return (
-    <section className="section-space bg-slate-50">
-      <div className="container">
-        <SectionTitle eyebrow={t.labels.featuredTours} title={title} description={description} />
+    image?.url ||
+    image?.data?.attributes?.url ||
+    image?.data?.url ||
+    image?.formats?.large?.url ||
+    image?.formats?.medium?.url ||
+    fallback[index % fallback.length]
+  );
+}
 
-        <div className="tour-grid mt-12">
-          {tours.map((tour) => (
-            <article
-              key={tour.documentId}
-              className="shadow-soft overflow-hidden rounded-[32px] border border-slate-200 bg-white transition duration-300 hover:-translate-y-1"
-            >
-              <div className="relative h-72 overflow-hidden bg-[linear-gradient(135deg,#0B3A4A_0%,#0E5166_55%,#113E4D_100%)]">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(255,122,0,0.35),_transparent_24%)]" />
-                <div className="absolute bottom-5 left-5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-white backdrop-blur">
-                  {tour.season ?? (locale === 'ru' ? 'Сезон' : 'Season')}
-                </div>
-              </div>
+function getDuration(tour: any, locale: AppLocale): string {
+  const value =
+    tour?.duration ||
+    tour?.days ||
+    tour?.attributes?.duration ||
+    tour?.attributes?.days;
 
-              <div className="p-6">
-                <div className="flex items-start justify-between gap-4">
-                  <h3 className="text-2xl font-black leading-tight text-slate-950">{tour.title}</h3>
-                  <div className="rounded-full bg-orange-100 px-3 py-1 text-sm font-semibold text-orange-700">
-                    {formatPrice(tour.priceFrom, locale)}
-                  </div>
-                </div>
+  if (!value) return locale === "ru" ? "7 дней" : "7 days";
+  return typeof value === "number"
+    ? locale === "ru"
+      ? `${value} дней`
+      : `${value} days`
+    : String(value);
+}
 
-                <p className="mt-4 min-h-[84px] text-base leading-7 text-slate-600">
-                  {tour.shortDescription}
-                </p>
+function getPrice(tour: any): string {
+  const value =
+    tour?.priceFrom ||
+    tour?.price ||
+    tour?.attributes?.priceFrom ||
+    tour?.attributes?.price;
 
-                <div className="mt-5 flex flex-wrap gap-2">
-                  <span className="rounded-full bg-slate-100 px-3 py-1 text-sm font-medium text-slate-700">
-                    {tour.durationDays} {t.labels.days}
-                  </span>
+  if (!value) return "$990";
+  return typeof value === "number" ? `$${value}` : String(value);
+}
 
-                  {tour.location ? (
-                    <span className="rounded-full bg-slate-100 px-3 py-1 text-sm font-medium text-slate-700">
-                      {tour.location}
-                    </span>
-                  ) : null}
-                </div>
+function getDescription(tour: any, locale: AppLocale): string {
+  return (
+    tour?.shortDescription ||
+    tour?.excerpt ||
+    tour?.attributes?.shortDescription ||
+    tour?.attributes?.excerpt ||
+    (locale === "ru"
+      ? "Продуманный маршрут с сильной визуальной подачей и комфортной организацией."
+      : "A carefully curated route with strong visuals and reliable comfort.")
+  );
+}
 
-                <div className="mt-6 flex items-center justify-between">
-                  <Link
-                    href={`/${locale}/tours/${tour.slug}`}
-                    className="inline-flex rounded-full bg-[color:var(--primary)] px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90"
-                  >
-                    {t.buttons.details}
-                  </Link>
+export default function HomeTours({ locale, tours = [] }: HomeToursProps) {
+  const items =
+    tours.length > 0
+      ? tours.slice(0, 3)
+      : [
+          { title: locale === "ru" ? "Issyk-Kul Escape" : "Issyk-Kul Escape", slug: "issyk-kul-escape" },
+          { title: locale === "ru" ? "Ala-Kul Adventure" : "Ala-Kul Adventure", slug: "ala-kul-adventure" },
+          { title: locale === "ru" ? "Nomad Luxury Route" : "Nomad Luxury Route", slug: "nomad-luxury-route" },
+        ];
 
-                  <div className="text-sm font-medium text-slate-500">
-                    {t.labels.from} {formatPrice(tour.priceFrom, locale)}
-                  </div>
-                </div>
-              </div>
-            </article>
-          ))}
+  return (
+    <section className="section-premium homepage-section-block">
+      <div className="container-premium">
+        <div className="section-heading">
+          <div className="kicker">{locale === "ru" ? "Туры" : "Tours"}</div>
+          <h2 className="section-title">
+            {locale === "ru" ? "Лучшие маршруты" : "Featured journeys"}
+          </h2>
+          <p className="section-copy">
+            {locale === "ru"
+              ? "Секция с дорогой подачей: фото, цена, длительность и понятный CTA."
+              : "A refined section with strong imagery, pricing, duration, and a clear CTA."}
+          </p>
         </div>
 
-        <div className="mt-12 text-center">
-          <Link
-            href={`/${locale}/tours`}
-            className="inline-flex rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-100"
-          >
-            {t.buttons.allTours}
-          </Link>
+        <div className="editorial-grid grid grid-cols-1 lg:grid-cols-3">
+          {items.map((tour, index) => {
+            const title = getTitle(tour, index, locale);
+            const slug = getSlug(tour);
+            const image = getImage(tour, index);
+            const duration = getDuration(tour, locale);
+            const price = getPrice(tour);
+            const description = getDescription(tour, locale);
+
+            return (
+              <article
+                key={`${title}-${index}`}
+                className="hover-lift premium-card group relative min-h-[520px] overflow-hidden rounded-[26px]"
+              >
+                <div
+                  className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-[1.04]"
+                  style={{ backgroundImage: `url(${image})` }}
+                />
+                <div className="image-overlay-bottom absolute inset-0" />
+
+                <div className="absolute inset-x-0 bottom-0 p-5 md:p-6">
+                  <div className="mb-3 flex flex-wrap gap-2">
+                    <span className="number-badge">{duration}</span>
+                    <span className="number-badge">
+                      {locale === "ru" ? "от" : "from"} {price}
+                    </span>
+                  </div>
+
+                  <h3 className="max-w-[300px] text-[34px] font-semibold leading-[0.98] tracking-[-0.05em] text-white">
+                    {title}
+                  </h3>
+
+                  <p className="mt-3 max-w-[420px] text-[15px] leading-7 text-white/85">
+                    {description}
+                  </p>
+
+                  <div className="mt-5">
+                    <Link href={`/${locale}/tours/${slug}`} className="premium-button">
+                      {locale === "ru" ? "Смотреть тур" : "View tour"}
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

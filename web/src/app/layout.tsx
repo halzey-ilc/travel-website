@@ -1,19 +1,19 @@
-import './globals.css';
-import type { Metadata } from 'next';
+import "./globals.css";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: 'UNK Travel',
-  description: 'Travel website powered by Next.js and Strapi'
+  title: "UNK Travel",
+  description: "Travel website powered by Next.js and Strapi",
 };
 
-type RootLayoutProps = Readonly<{
+export default function RootLayout({
+  children,
+}: {
   children: React.ReactNode;
-}>;
-
-export default function RootLayout({ children }: RootLayoutProps) {
+}) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }

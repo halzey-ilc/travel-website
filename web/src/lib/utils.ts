@@ -11,6 +11,14 @@ export function absoluteStrapiUrl(url?: string | null): string {
   return `${baseUrl}${url}`;
 }
 
+export function safeImage(url?: string | null): string {
+  if (!url) {
+    return '/fallback.jpg';
+  }
+
+  return absoluteStrapiUrl(url);
+}
+
 export function formatPrice(value?: number | null, locale: 'en' | 'ru' = 'en'): string {
   if (typeof value !== 'number') {
     return '';

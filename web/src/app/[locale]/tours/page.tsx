@@ -1,7 +1,7 @@
-import { TourListPage } from '@/components/tour-list-page';
-import { getTours } from '@/lib/strapi';
-import { isSupportedLocale, type AppLocale } from '@/lib/i18n';
-import { notFound } from 'next/navigation';
+import TourListPage from "@/components/tour-list-page";
+import { getTours } from "@/lib/strapi";
+import { isSupportedLocale, type AppLocale } from "@/lib/i18n";
+import { notFound } from "next/navigation";
 
 type Props = {
   params: Promise<{ locale: string }>;

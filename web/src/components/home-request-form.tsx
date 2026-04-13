@@ -6,9 +6,10 @@ import { uiDictionary } from '@/lib/i18n';
 
 type HomeRequestFormProps = {
   locale: AppLocale;
+  tourTitle?: string | null;
 };
 
-export function HomeRequestForm({ locale }: HomeRequestFormProps) {
+export function HomeRequestForm({ locale, tourTitle = null }: HomeRequestFormProps) {
   const t = uiDictionary[locale];
   const [isLoading, setIsLoading] = useState(false);
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
@@ -24,6 +25,7 @@ export function HomeRequestForm({ locale }: HomeRequestFormProps) {
       travelDate: String(formData.get('travelDate') ?? ''),
       peopleCount: Number(formData.get('peopleCount') ?? 1),
       message: String(formData.get('message') ?? ''),
+      tourTitle,
       source: 'homepage'
     };
 

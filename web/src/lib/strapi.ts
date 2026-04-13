@@ -5,17 +5,16 @@ import type {
   StrapiListResponse,
   StrapiSingleResponse,
   Tour,
-  TourCategory
-} from '@/types/cms';
+  TourCategory,
+} from "@/types/cms";
 
-const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL ?? 'http://localhost:1337';
+const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL ?? "http://localhost:1337";
 
-async function fetchJson<T>(path: string): Promise<T | null> {
+async function fetchJson<T>(path: string, init?: RequestInit): Promise<T | null> {
   try {
     const response = await fetch(`${STRAPI_URL}${path}`, {
-      next: {
-        revalidate: 30
-      }
+      cache: "no-store",
+      ...init,
     });
 
     if (!response.ok) {
@@ -23,7 +22,7 @@ async function fetchJson<T>(path: string): Promise<T | null> {
         return null;
       }
 
-      throw new Error(`Strapi request failed: ${response.status} ${response.statusText}`);
+      throw new Error(`Strapi error: ${response.status}`);
     }
 
     return (await response.json()) as T;
@@ -32,58 +31,45 @@ async function fetchJson<T>(path: string): Promise<T | null> {
   }
 }
 
-async function fetchSingleWithFallback<T>(paths: string[]): Promise<T | null> {
-  for (const path of paths) {
-    const response = await fetchJson<StrapiSingleResponse<T>>(path);
-
-    if (response?.data) {
-      return response.data;
-    }
-  }
-
-  return null;
+async function fetchList<T>(path: string): Promise<T[]> {
+  const res = await fetchJson<StrapiListResponse<T>>(path);
+  return res?.data ?? [];
 }
 
-async function fetchListWithFallback<T>(paths: string[]): Promise<T[]> {
-  for (const path of paths) {
-    const response = await fetchJson<StrapiListResponse<T>>(path);
-
-    if (response?.data && Array.isArray(response.data)) {
-      return response.data;
-    }
-  }
-
-  return [];
+async function fetchSingle<T>(path: string): Promise<T | null> {
+  const res = await fetchJson<StrapiSingleResponse<T>>(path);
+  return res?.data ?? null;
 }
 
-export async function getSiteSetting(locale: 'en' | 'ru'): Promise<SiteSetting | null> {
-  return fetchSingleWithFallback<SiteSetting>([
-    `/api/site-setting?locale=${locale}&populate=*`,
-    `/api/site-settings?locale=${locale}&populate=*`
-  ]);
+export async function getSiteSetting(locale: "en" | "ru"): Promise<SiteSetting | null> {
+  return fetchSingle<SiteSetting>(`/api/site-setting?locale=${locale}&populate=*`);
 }
 
-export async function getHomepage(locale: 'en' | 'ru'): Promise<Homepage | null> {
-  return fetchSingleWithFallback<Homepage>([
-    `/api/homepage?locale=${locale}&populate=*`,
-    `/api/homepages?locale=${locale}&populate=*`
-  ]);
+export async function getHomepage(locale: "en" | "ru"): Promise<Homepage | null> {
+  return fetchSingle<Homepage>(`/api/homepage?locale=${locale}&populate=*`);
 }
 
-export async function getTourCategories(locale: 'en' | 'ru'): Promise<TourCategory[]> {
-  return fetchListWithFallback<TourCategory>([
-    `/api/tour-categories?locale=${locale}&sort=sortOrder:asc&populate=*`
-  ]);
+export async function getTourCategories(locale: "en" | "ru"): Promise<TourCategory[]> {
+  return fetchList<TourCategory>(`/api/tour-categories?locale=${locale}&populate=*`);
 }
 
-export async function getTours(locale: 'en' | 'ru'): Promise<Tour[]> {
-  return fetchListWithFallback<Tour>([
-    `/api/tours?locale=${locale}&sort=createdAt:desc&populate=*`
-  ]);
+export async function getTours(locale: "en" | "ru"): Promise<Tour[]> {
+  return fetchList<Tour>(`/api/tours?locale=${locale}&populate=*`);
 }
 
-export async function getReviews(locale: 'en' | 'ru'): Promise<Review[]> {
-  return fetchListWithFallback<Review>([
-    `/api/reviews?locale=${locale}&sort=sortOrder:asc&populate=*`
-  ]);
+export async function getReviews(locale: "en" | "ru"): Promise<Review[]> {
+  return fetchList<Review>(`/api/reviews?locale=${locale}&populate=*`);
+}
+
+export async function getTourBySlug(
+  locale: "en" | "ru",
+  slug: string
+): Promise<Tour | null> {
+  const safeSlug = encodeURIComponent(slug);
+
+  const res = await fetchJson<StrapiListResponse<Tour>>(
+    `/api/tours?filters[slug][$eq]=${safeSlug}&locale=${locale}&populate=*`
+  );
+
+  return res?.data?.[0] ?? null;
 }

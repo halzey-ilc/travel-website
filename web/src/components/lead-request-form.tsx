@@ -51,7 +51,7 @@ export function LeadRequestForm({ locale, tourTitle }: LeadRequestFormProps) {
   }
 
   return (
-    <div className="card-shadow rounded-[30px] border border-slate-200 bg-white p-6">
+    <div className="rounded-[30px] bg-white text-slate-900">
       <h3 className="text-2xl font-black text-slate-950">{t.form.title}</h3>
 
       <form action={onSubmit} className="mt-6 grid gap-4">
@@ -61,23 +61,27 @@ export function LeadRequestForm({ locale, tourTitle }: LeadRequestFormProps) {
           className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-slate-400"
           required
         />
+
         <input
           name="phone"
           placeholder={t.form.phone}
           className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-slate-400"
           required
         />
+
         <input
           name="email"
           placeholder={t.form.email}
           type="email"
           className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-slate-400"
         />
+
         <input
           name="travelDate"
           type="date"
           className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-slate-400"
         />
+
         <input
           name="peopleCount"
           type="number"
@@ -86,6 +90,7 @@ export function LeadRequestForm({ locale, tourTitle }: LeadRequestFormProps) {
           placeholder={t.form.people}
           className="rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-slate-400"
         />
+
         <textarea
           name="message"
           placeholder={t.form.message}

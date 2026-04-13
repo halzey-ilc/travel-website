@@ -1,7 +1,7 @@
-import { getTourBySlug } from '@/lib/strapi';
-import { notFound } from 'next/navigation';
-import { TourDetailPage } from '@/components/tour-detail-page';
-import { isSupportedLocale, type AppLocale } from '@/lib/i18n';
+import { getTourBySlug } from "@/lib/strapi";
+import { notFound } from "next/navigation";
+import TourDetailPage from "@/components/tour-detail-page";
+import { isSupportedLocale, type AppLocale } from "@/lib/i18n";
 
 type Props = {
   params: Promise<{ locale: string; slug: string }>;
