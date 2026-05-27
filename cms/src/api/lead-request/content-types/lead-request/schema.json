@@ -1,0 +1,53 @@
+{
+  "kind": "collectionType",
+  "collectionName": "lead_requests",
+  "info": {
+    "singularName": "lead-request",
+    "pluralName": "lead-requests",
+    "displayName": "Lead Request",
+    "description": "Incoming customer requests"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "fullName": {
+      "type": "string",
+      "required": true
+    },
+    "phone": {
+      "type": "string",
+      "required": true
+    },
+    "email": {
+      "type": "email"
+    },
+    "travelDate": {
+      "type": "date"
+    },
+    "peopleCount": {
+      "type": "integer",
+      "min": 1,
+      "default": 1
+    },
+    "message": {
+      "type": "text"
+    },
+    "source": {
+      "type": "enumeration",
+      "enum": ["homepage", "tour-page", "contact-page", "whatsapp", "other"],
+      "default": "homepage"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["new", "in_progress", "contacted", "booked", "canceled"],
+      "default": "new",
+      "required": true
+    },
+    "tour": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::tour.tour"
+    }
+  }
+}

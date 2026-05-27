@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_tour_day_plan_items",
+  "info": {
+    "displayName": "day-plan-item",
+    "description": "Day by day itinerary item"
+  },
+  "options": {},
+  "attributes": {
+    "dayNumber": {
+      "type": "integer",
+      "required": true,
+      "min": 1
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "richtext",
+      "required": true
+    }
+  }
+}

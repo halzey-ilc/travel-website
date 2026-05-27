@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  cms:
+    build:
+      context: ./cms
+      dockerfile: Dockerfile
+    container_name: unk-nomads-cms
+    restart: unless-stopped
+    ports:
+      - "1337:1337"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=1337
+      - APP_KEYS=toBeModified1,toBeModified2
+      - API_TOKEN_SALT=tobemodified
+      - ADMIN_JWT_SECRET=tobemodified
+      - TRANSFER_TOKEN_SALT=tobemodified
+      - JWT_SECRET=tobemodified
+      - ENCRYPTION_KEY=tobemodified
+    volumes:
+      - cms_data:/app/.tmp
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    container_name: unk-nomads-web
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_STRAPI_URL=http://cms:1337
+    depends_on:
+      - cms
+
+volumes:
+  cms_data:

@@ -1,0 +1,7 @@
+<svg width="220" height="80" viewBox="0 0 220 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UNK Travel logo">
+  <rect width="220" height="80" rx="20" fill="none" />
+  <path d="M14 22c0-7 5.5-12 12.5-12 4.7 0 9.6 3.8 11.8 7.8 2.2 4 2.7 8.8 2.7 13.2v26.4h-14V32.9c0-3-0.5-5.8-1.8-8.2-1.4-2.7-4-4.6-7-4.6-3.4 0-6.1 2.3-7.6 5.1-1.5 2.8-1.7 6-1.7 9.1v18.7H0V22Z" fill="#fff" />
+  <path d="M68.6 22c0-7 5.5-12 12.5-12 4.7 0 9.6 3.8 11.8 7.8 2.2 4 2.7 8.8 2.7 13.2v26.4h-14V32.9c0-3-0.5-5.8-1.8-8.2-1.4-2.7-4-4.6-7-4.6-3.4 0-6.1 2.3-7.6 5.1-1.5 2.8-1.7 6-1.7 9.1v18.7H54V22Z" fill="#fff" opacity="0.9" />
+  <path d="M104 22h10.5l12.7 22.8V22h12.7v36h-10.3l-13.2-23.1V58H104V22Z" fill="#f27a1c" />
+  <text x="130" y="48" fill="#10273f" font-family="Inter, sans-serif" font-size="20" font-weight="700">TRAVEL</text>
+</svg>
